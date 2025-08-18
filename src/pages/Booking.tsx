@@ -96,7 +96,7 @@ export default function Booking() {
                   {tourData?.endDate}
                 </div>
                 <div>
-                  <strong>Tour Type:</strong> {tourData?.tourType}
+                  <strong>Tour Type:</strong> {tourData?.tourType?.name}
                 </div>
                 <div>
                   <strong>Max Guests:</strong> {tourData?.maxGuest}

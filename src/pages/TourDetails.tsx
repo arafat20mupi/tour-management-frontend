@@ -1,6 +1,5 @@
 import Loading from "@/components/layout/Loading";
 import { Button } from "@/components/ui/button";
-import { useGetDivisionsQuery } from "@/redux/features/division/division.api";
 import { useGetAllToursQuery } from "@/redux/features/Tour/tour.api";
 import { format } from "date-fns";
 import { Link, useParams } from "react-router";
@@ -9,18 +8,7 @@ export default function TourDetails() {
   const { id } = useParams();
   const { data, isLoading } = useGetAllToursQuery({ _id: id });
 
-  const { data: divisionData } = useGetDivisionsQuery(
-    {
-      _id: data?.[0]?.division,
-      fields: "name",
-    },
-    {
-      skip: !data,
-    }
-  );
-
-  console.log(divisionData);
-
+  
   const tourData = data?.[0];
 
   if (isLoading) {
@@ -84,10 +72,10 @@ export default function TourDetails() {
               <strong>Arrival:</strong> {tourData?.arrivalLocation}
             </p>
             <p>
-              <strong>Division:</strong> {divisionData?.[0]?.name}
+              <strong>Division:</strong> {tourData?.division?.name}
             </p>
             <p>
-              <strong>Tour Type:</strong> {tourData?.tourType}
+              <strong>Tour Type:</strong> {tourData?.tourType?.name}
             </p>
             <p>
               <strong>Min Age:</strong> {tourData?.minAge} years

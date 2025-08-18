@@ -1,3 +1,5 @@
+import { IDivision } from "./division.type";
+
 export interface ITourPackage {
   _id: string;
   title: string;
@@ -11,8 +13,8 @@ export interface ITourPackage {
   costFrom: number;
   maxGuest: number;
   minAge: number;
-  division: string;
-  tourType: string;
+  division: IDivision;
+  tourType: ITourType;
   amenities: string[];
   included: string[];
   excluded: string[];
@@ -20,4 +22,10 @@ export interface ITourPackage {
   images: string[];
   createdAt: string;
   updatedAt: string;
+}
+
+
+export interface ITourType {
+  _id: string;
+  name: string;
 }

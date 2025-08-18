@@ -27,9 +27,8 @@ import { useState } from "react";
 
 export default function AddTourType() {
   const [currentPage, setCurrentPage] = useState(1);
-  const [limit, setLimit] = useState(5);
 
-  const { data } = useGetTourTypesQuery({ page: currentPage, limit });
+  const { data } = useGetTourTypesQuery({ page: currentPage });
   const [removeTourType] = useRemoveTourTypeMutation();
 
   const handleRemoveTourType = async (tourId: string) => {
@@ -47,7 +46,6 @@ export default function AddTourType() {
 
   const totalPage = data?.meta?.totalPage || 1;
 
-  //* Total page 2 => [0, 0]
 
   return (
     <div className="w-full max-w-7xl mx-auto px-5">
